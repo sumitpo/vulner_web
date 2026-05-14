@@ -1,0 +1,48 @@
+{{ define "content" }}
+<h1>Doctor workspace</h1>
+<p class="muted">Department <strong>{{ .DeptName }}</strong> · profile <code>{{ .Doctor.ID }}</code></p>
+
+<div class="card">
+  <h2>My appointments</h2>
+  {{ if not .Appts }}<p class="muted">None.</p>{{ end }}
+  <table>
+    <thead><tr><th>Time</th><th>Patient</th><th>Note</th></tr></thead>
+    <tbody>
+      {{ range .Appts }}
+      <tr><td>{{ .Scheduled.Format "2006-01-02 15:04" }}</td><td>{{ .PatientName }}</td><td class="muted">{{ .Note }}</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Open visit (demo bill)</h2>
+  <form method="post" action="/app/doctor/visit">
+    <label>Patient
+      <select name="patient_id" required>
+        {{ range .PatientSel }}<option value="{{ .ID }}">{{ .Label }}</option>{{ end }}
+      </select>
+    </label>
+    <label>Chief complaint <textarea name="complaint" rows="2" required></textarea></label>
+    <button type="submit">Open visit</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Physician notes</h2>
+  {{ if not .Visits }}<p class="muted">No visits.</p>{{ end }}
+  <table>
+    <thead><tr><th>Visit</th><th>Patient</th><th>Chief complaint</th><th>Time</th></tr></thead>
+    <tbody>
+      {{ range .Visits }}
+      <tr><td><code>{{ .ID }}</code></td><td>{{ .PatientName }}</td><td>{{ .ChiefComplaint }}</td><td>{{ .StartedAt.Format "01-02 15:04" }}</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+  <form method="post" action="/app/doctor/record">
+    <label>Visit ID <input name="visit_id" required placeholder="visit-1" /></label>
+    <label>Assessment / plan <textarea name="content" rows="3" required></textarea></label>
+    <button type="submit">Save note</button>
+  </form>
+</div>
+{{ end }}

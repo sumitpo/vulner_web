@@ -1,0 +1,63 @@
+{{ define "content" }}
+<h1>Hospital administration</h1>
+<p class="muted">Departments, accounts, and staff/patient profiles. <code>admin</code> only.</p>
+
+<div class="card">
+  <h2>Departments</h2>
+  {{ if not .Departments }}<p class="muted">No departments yet. Add one below or run the seed script.</p>{{ end }}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+      {{ range .Departments }}<tr><td><code>{{ .ID }}</code></td><td>{{ .Name }}</td></tr>{{ end }}
+    </tbody>
+  </table>
+  <form method="post" action="/app/admin/department">
+    <label>New department name <input name="name" required maxlength="64" /></label>
+    <button type="submit">Add department</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Accounts (listing)</h2>
+  <table>
+    <thead><tr><th>Username</th><th>Role</th><th>Display name</th></tr></thead>
+    <tbody>
+      {{ range .Users }}
+      <tr><td><code>{{ .Username }}</code></td><td>{{ .Role }}</td><td>{{ .DisplayName }}</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>New staff / patient account</h2>
+  <form method="post" action="/app/admin/staff">
+    <label>Username <input name="username" required /></label>
+    <label>Password <input type="password" name="password" required /></label>
+    <label>Display name <input name="display_name" /></label>
+    <label>Role
+      <select name="role" required>
+        <option value="doctor">doctor</option>
+        <option value="nurse">nurse</option>
+        <option value="patient">patient</option>
+      </select>
+    </label>
+    <label>Department ID (required for doctor/nurse)
+      <select name="department_id">
+        <option value="">--</option>
+        {{ range .Departments }}<option value="{{ .ID }}">{{ .Name }} ({{ .ID }})</option>{{ end }}
+      </select>
+    </label>
+    <label>Doctor specialty <input name="specialty" placeholder="e.g. cardiology" /></label>
+    <label>Patient phone <input name="phone" placeholder="when creating patient" /></label>
+    <label>Chart number (optional) <input name="record_no" placeholder="auto if empty" /></label>
+    <button type="submit">Create</button>
+  </form>
+  <p class="muted">Pick the role above; the system attaches the matching profile. For patient, choose patient and enter a phone.</p>
+</div>
+
+<div class="card">
+  <h2>Profile counts</h2>
+  <p class="muted">Doctors {{ len .Doctors }} · Nurses {{ len .Nurses }} · Patients {{ len .Patients }}</p>
+</div>
+{{ end }}

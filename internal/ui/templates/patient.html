@@ -1,0 +1,67 @@
+{{ define "content" }}
+<h1>Patient portal</h1>
+<p class="muted">Chart <code>{{ .Patient.RecordNo }}</code> · profile <code>{{ .Patient.ID }}</code></p>
+
+<div class="card">
+  <h2>My appointments</h2>
+  {{ if not .Appts }}<p class="muted">No appointments yet.</p>{{ end }}
+  <table>
+    <thead><tr><th>Time</th><th>Doctor</th><th>Note</th></tr></thead>
+    <tbody>
+      {{ range .Appts }}
+      <tr><td>{{ .Scheduled.Format "2006-01-02 15:04" }}</td><td>{{ .DoctorName }}</td><td class="muted">{{ .Note }}</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+  <h2>Book an appointment</h2>
+  <form method="post" action="/app/patient/book">
+    <label>Doctor
+      <select name="doctor_id" required>
+        {{ range .Doctors }}<option value="{{ .ID }}">{{ .Label }}</option>{{ end }}
+      </select>
+    </label>
+    <label>Time <input type="datetime-local" name="scheduled" required /></label>
+    <label>Note <input name="note" maxlength="200" /></label>
+    <button type="submit">Book</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Visits (summary)</h2>
+  {{ if not .Visits }}<p class="muted">None yet.</p>{{ end }}
+  <table>
+    <thead><tr><th>Time</th><th>Chief complaint</th><th>Status</th></tr></thead>
+    <tbody>
+      {{ range .Visits }}
+      <tr><td>{{ .StartedAt.Format "2006-01-02 15:04" }}</td><td>{{ .ChiefComplaint }}</td><td>{{ .Status }}</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Billing</h2>
+  {{ if not .Bills }}<p class="muted">No bills.</p>{{ end }}
+  <table>
+    <thead><tr><th>Item</th><th>Amount (local units)</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {{ range .Bills }}
+      <tr>
+        <td>{{ .Title }}</td>
+        <td>{{ .AmountYuan }}</td>
+        <td>{{ .Status }}</td>
+        <td>
+          {{ if eq .Status "unpaid" }}
+          <form method="post" action="/app/patient/pay" style="margin:0">
+            <input type="hidden" name="bill_id" value="{{ .ID }}" />
+            <button type="submit">Mock pay</button>
+          </form>
+          {{ end }}
+        </td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  <p class="muted">Payments are simulated; no real money moves.</p>
+</div>
+{{ end }}

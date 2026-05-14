@@ -1,0 +1,6 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+# Faker 3.x requires Ruby >= 2.7 (see rubygems.org). macOS 系统自带 Ruby 常为 2.6，请用 Homebrew/rbenv/asdf 安装较新版本。
+gem 'faker', '~> 3.0'

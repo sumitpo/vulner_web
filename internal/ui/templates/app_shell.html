@@ -1,0 +1,53 @@
+{{ define "shell" }}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Workspace · {{ .User.Username }}</title>
+    <style>
+      :root { --bg:#f4f7fb; --card:#fff; --text:#1c2434; --muted:#5b6b86; --accent:#1e6b8a; --border:#dbe4ef; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family: ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--text); }
+      header { background:linear-gradient(120deg,#0f4c6b,#1e6b8a); color:#fff; padding:1rem 1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; align-items:center; }
+      header span { opacity:.92; font-size:.9rem; }
+      nav a { color:#d7efff; margin-right:.75rem; text-decoration:none; }
+      nav a:hover { text-decoration:underline; }
+      nav button { margin:0 .5rem 0 0; padding:.35rem .65rem; font-size:.85rem; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.4); border-radius:6px; color:#fff; cursor:pointer; }
+      main { max-width:54rem; margin:0 auto; padding:1.25rem; }
+      .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem; box-shadow:0 10px 26px rgba(20,40,70,.06); }
+      h1 { font-size:1.3rem; margin:0 0 .5rem; }
+      h2 { font-size:1.05rem; margin:.75rem 0 .35rem; }
+      .muted { color:var(--muted); font-size:.88rem; }
+      label { display:block; margin-top:.55rem; font-size:.82rem; color:var(--muted); }
+      input, select, textarea { width:100%; max-width:30rem; margin-top:.15rem; padding:.4rem .5rem; border-radius:8px; border:1px solid var(--border); }
+      button[type=submit], .btn { margin-top:.6rem; padding:.45rem .85rem; border-radius:8px; border:none; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+      .err { color:#b42318; }
+      table { width:100%; border-collapse:collapse; font-size:.9rem; }
+      th, td { text-align:left; padding:.4rem .3rem; border-bottom:1px solid var(--border); }
+      th { color:var(--muted); font-size:.72rem; text-transform:uppercase; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>{{ .User.DisplayName }} ({{ .User.Role }})</strong><br />
+        <span>{{ .User.Username }}</span>
+      </div>
+      <nav>
+        {{ if eq .User.Role "admin" }}<a href="/app/admin">Admin</a>{{ end }}
+        {{ if eq .User.Role "doctor" }}<a href="/app/doctor">Doctor</a>{{ end }}
+        {{ if eq .User.Role "nurse" }}<a href="/app/nurse">Nurse</a>{{ end }}
+        {{ if eq .User.Role "patient" }}<a href="/app/patient">Patient</a>{{ end }}
+        <a href="/">Home</a>
+        <form action="/logout" method="post" style="display:inline"><button type="submit">Sign out</button></form>
+      </nav>
+    </header>
+    <main>
+      {{ if .Error }}<p class="err">{{ .Error }}</p>{{ end }}
+      {{ if .Flash }}<p class="muted">{{ .Flash }}</p>{{ end }}
+      {{ template "content" . }}
+    </main>
+  </body>
+</html>
+{{ end }}

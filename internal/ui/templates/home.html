@@ -1,0 +1,66 @@
+{{ define "content" }}
+<div class="card" id="departments">
+  <h2>Departments · 科室</h2>
+  {{ if not .Departments }}<p class="muted">No departments yet. Run <code>scripts/seed_faker.rb</code> (with seed key) or add them as admin after sign-in.</p>{{ else }}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+      {{ range .Departments }}
+      <tr><td><code>{{ .ID }}</code></td><td><strong>{{ .Name }}</strong></td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ end }}
+  <p class="muted">Public API: <code>GET /api/v1/departments</code></p>
+</div>
+
+<div class="card">
+  <h1>Hospital information platform (demo)</h1>
+  <p class="muted">Below: directory of <strong>departments</strong> (above), <strong>doctors</strong>, and <strong>nurses</strong> for guests. Workspaces require sign-in. No self-service registration.</p>
+  <p class="muted">Demo data: <code>scripts/seed_faker.rb</code> · See <code>docs/SYSTEM.md</code>.</p>
+</div>
+
+<div class="card" id="doctors">
+  <h2>Doctors</h2>
+  {{ if not .Doctors }}<p class="muted">No doctors listed.</p>{{ else }}
+  <table>
+    <thead><tr><th>Name</th><th>Department</th><th>Specialty</th><th>Profile ID</th></tr></thead>
+    <tbody>
+      {{ range .Doctors }}
+      <tr>
+        <td>{{ .DisplayName }}</td>
+        <td>{{ .DeptName }}</td>
+        <td>{{ .Specialty }}</td>
+        <td class="muted"><code>{{ .ID }}</code></td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ end }}
+  <p class="muted">JSON: <code>GET /api/v1/doctors</code></p>
+</div>
+
+<div class="card" id="nurses">
+  <h2>Nurses</h2>
+  {{ if not .Nurses }}<p class="muted">No nurses listed.</p>{{ else }}
+  <table>
+    <thead><tr><th>Name</th><th>Department</th><th>Profile ID</th></tr></thead>
+    <tbody>
+      {{ range .Nurses }}
+      <tr>
+        <td>{{ .DisplayName }}</td>
+        <td>{{ .DeptName }}</td>
+        <td class="muted"><code>{{ .ID }}</code></td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ end }}
+  <p class="muted">JSON: <code>GET /api/v1/nurses</code></p>
+</div>
+
+<div class="card">
+  <h2>Staff login</h2>
+  <p><a href="/login">Sign in to workspace</a></p>
+</div>
+{{ end }}

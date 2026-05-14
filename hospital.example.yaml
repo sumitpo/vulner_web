@@ -1,0 +1,15 @@
+# If no hospital.yaml exists, this file is auto-loaded from ./ or ./config/ (see internal/config readInitialConfig).
+# Or: copy to hospital.yaml (preferred), or use: go run ./cmd/hospital -c hospital.example.yaml
+addr: ":8080"
+
+bootstrap_user: admin
+bootstrap_password: ChangeMe123
+
+seed_key: "dev-seed-secret"
+
+db: "data/hospital.db"
+# store: "memory"   # omit or empty for SQLite
+
+log_level: debug
+log_file: logs/app.log
+log_color: "1"

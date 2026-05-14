@@ -1,0 +1,23 @@
+# Go
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Local environment
+.env
+.DS_Store
+
+data/
+*.db
+logs/
+
+# Downloaded gem artifacts (do not commit)
+*.gem
+
+# Ruby (scripts seed)
+scripts/vendor/
+scripts/.bundle/
+

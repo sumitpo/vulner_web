@@ -1,0 +1,40 @@
+{{ define "layout" }}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hospital information platform</title>
+    <style>
+      :root { --bg:#f4f7fb; --card:#fff; --text:#1c2434; --muted:#5b6b86; --accent:#1e6b8a; --border:#dbe4ef; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family: ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+      header { background:linear-gradient(120deg,#0f4c6b,#1e6b8a); color:#fff; padding:1rem 1.25rem; }
+      header a { color:#d7efff; text-decoration:none; margin-right:1rem; font-weight:500; }
+      main { max-width:52rem; margin:0 auto; padding:1.25rem; }
+      .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem; box-shadow:0 10px 26px rgba(20,40,70,.06); }
+      h1 { font-size:1.35rem; margin:0 0 .5rem; }
+      h2 { font-size:1.05rem; margin:0 0 .5rem; }
+      .muted { color:var(--muted); font-size:.88rem; }
+      label { display:block; margin-top:.6rem; font-size:.85rem; color:var(--muted); }
+      input, select, textarea { width:100%; max-width:28rem; margin-top:.2rem; padding:.45rem .5rem; border-radius:8px; border:1px solid var(--border); }
+      button { margin-top:.75rem; padding:.45rem .9rem; border-radius:8px; border:none; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+      .err { color:#b42318; font-size:.88rem; }
+      table { width:100%; border-collapse:collapse; font-size:.92rem; }
+      th, td { text-align:left; padding:.45rem .35rem; border-bottom:1px solid var(--border); }
+      th { color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Hospital information platform</strong>
+      <nav style="margin-top:.5rem">
+        <a href="/">Home</a>
+        <a href="/#departments">Departments</a>
+        <a href="/login">Sign in</a>
+      </nav>
+    </header>
+    <main>{{ template "content" . }}</main>
+  </body>
+</html>
+{{ end }}
